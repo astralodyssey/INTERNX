@@ -1,0 +1,74 @@
+﻿
+> internx-app@0.1.0 build
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 17 modules transformed.
+node.exe : [31mx[39m 
+Build failed in 522ms
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" "C:\
+Users\ASUS\AppData\Roaming\
+n ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: ([3  
+  1mx[39m Build failed    
+ in 522ms:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+[31merror during build:
+[31m[vite]: Rollup failed 
+to resolve import 
+"tesseract.js" from "C:/Use
+rs/ASUS/ZEN/TON/INTERNX/src
+/ResumeUpload.jsx".
+This is most likely 
+unintended because it can 
+break your application at 
+runtime.
+If you do want to 
+externalize this module 
+explicitly add it to
+`build.rollupOptions.extern
+al`[31m
+    at viteWarn (file:///C:
+/Users/ASUS/ZEN/TON/INTERNX
+/node_modules/vite/dist/nod
+e/chunks/dep-BK3b2jBa.js:65
+855:17)
+    at onRollupWarning (fil
+e:///C:/Users/ASUS/ZEN/TON/
+INTERNX/node_modules/vite/d
+ist/node/chunks/dep-BK3b2jB
+a.js:65887:5)
+    at onwarn (file:///C:/U
+sers/ASUS/ZEN/TON/INTERNX/n
+ode_modules/vite/dist/node/
+chunks/dep-BK3b2jBa.js:6555
+0:7)
+    at file:///C:/Users/ASU
+S/ZEN/TON/INTERNX/node_modu
+les/rollup/dist/es/shared/n
+ode-entry.js:20995:13
+    at Object.logger [as 
+onLog] (file:///C:/Users/AS
+US/ZEN/TON/INTERNX/node_mod
+ules/rollup/dist/es/shared/
+node-entry.js:22968:9)
+    at ModuleLoader.handleI
+nvalidResolvedId (file:///C
+:/Users/ASUS/ZEN/TON/INTERN
+X/node_modules/rollup/dist/
+es/shared/node-entry.js:217
+12:26)
+    at file:///C:/Users/ASU
+S/ZEN/TON/INTERNX/node_modu
+les/rollup/dist/es/shared/n
+ode-entry.js:21670:26[39m

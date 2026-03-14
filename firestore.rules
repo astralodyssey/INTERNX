@@ -1,0 +1,61 @@
+rules_version='2'
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Deny By Default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- 1. INTERNSHIPS ---
+    // Anyone can read internships, but only admins (future scope) can write
+    match /internships/{internshipId} {
+      allow read: if true;
+    }
+
+    // --- 2. COMPANIES ---
+    match /companies/{companyId} {
+      allow read: if true;
+    }
+
+    // --- 3. PM INTERNSHIPS ---
+    match /pm_internships/{pmInternshipId} {
+      allow read: if true;
+    }
+
+    // --- 4. SKILLS ---
+    match /skills/{skillId} {
+      allow read: if true;
+    }
+
+    // --- 5. USERS (Profile Memory) ---
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // --- 6. APPLICATIONS ---
+    match /applications/{applicationId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+
+    // --- 7. SAVED INTERNSHIPS ---
+    match /saved_internships/{saveId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+
+    // --- 8. NOTIFICATIONS ---
+    match /notifications/{notifId} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+      // System created, users shouldn't create notifications directly, but they can update 'read' status
+    }
+
+    // --- 9. RECOMMENDATIONS ---
+    match /recommendations/{recId} {
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+  }
+}

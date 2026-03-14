@@ -1,0 +1,2 @@
+# INTERNX
+Internship Management Platform
